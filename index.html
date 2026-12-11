@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Vocab Builder</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/responsive.css" />
+
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="app-container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="logo">
+          <i class="fa-solid fa-book-open"></i>
+          <h2>Vocab Builder</h2>
+        </div>
+
+        <p class="menu-heading">MENU</p>
+
+        <nav class="navigation">
+          <button class="nav-link active" data-view="search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <span>Dictionary</span>
+          </button>
+
+          <button class="nav-link" data-view="words">
+            <i class="fa-solid fa-bookmark"></i>
+            <span>My Words</span>
+          </button>
+
+          <button class="nav-link" data-view="quiz">
+            <i class="fa-solid fa-brain"></i>
+            <span>Quiz Mode</span>
+          </button>
+
+          <button class="nav-link" data-view="stats">
+            <i class="fa-solid fa-chart-column"></i>
+            <span>Statistics</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <i class="fa-solid fa-lightbulb"></i>
+          <p>Learn one new word every day!</p>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Header -->
+        <header class="top-header">
+          <div>
+            <h2 id="pageTitle">Dictionary</h2>
+            <p>Improve your vocabulary every day.</p>
+          </div>
+
+          <div class="profile-icon">
+            <i class="fa solid fa-user"></i>
+          </div>
+        </header>
+
+        <!-- Dictionary Section -->
+        <section class="page-section active" id="search">
+          <div class="welcome-section">
+            <span class="tag">YOUR DAILY VOCABULARY</span>
+
+            <h1>Discover new words.</h1>
+
+            <p>
+              Search any English word and explore its meaning, pronunciation and
+              examples.
+            </p>
+          </div>
+
+          <!-- Search Box -->
+          <div class="search-container">
+            <div class="search-input">
+              <i class="fa-solid fa-magnifying-glass"></i>
+
+              <input
+                type="text"
+                id="wordInput"
+                placeholder="Enter an English word..."
+              />
+            </div>
+
+            <button id="searchBtn" class="primary-btn">Search</button>
+          </div>
+
+          <!-- API Result -->
+          <div id="resultContainer" class="result-container">
+            <div class="empty-state">
+              <i class="fa-solid fa-book-open"></i>
+
+              <h3>Start exploring words</h3>
+
+              <p>Search a word to discover its meaning and pronunciation.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- My Words Section -->
+        <section class="page-section" id="words">
+          <!-- <div class="section-heading">
+            <h1>My Words</h1>
+            <p>Your personal vocabulary collection.</p>
+          </div> -->
+
+          <div class="saved-search">
+            <input
+              type="text"
+              id="savedSearch"
+              placeholder="Search your saved words..."
+            />
+          </div>
+
+          <div id="savedWordsContainer">
+            <div class="empty-state">
+              <i class="fa-solid fa-bookmark"></i>
+              <h3>No words saved yet</h3>
+              <p>Start searching and save your favourite words.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="page-section">
+          <!-- <h2>Quiz Mode</h2> -->
+
+          <div class="quiz-container">
+            <button id="startQuizBtn">Start Quiz</button>
+
+            <div id="quizContent">
+              <p>Test your vocabulary knowledge!</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section id="stats" class="page-section">
+          <!-- <h2>Statistics Dashboard</h2> -->
+
+          <div class="stats-container">
+            <!-- Total Saved Words -->
+            <div class="stats-card">
+              <div class="stats-icon">
+                <i class="fa-solid fa-book"></i>
+              </div>
+
+              <h3>Total Words</h3>
+              <h2 id="totalWords">0</h2>
+              <p>Words saved in your vocabulary</p>
+            </div>
+
+            <!-- Quiz Accuracy -->
+            <div class="stats-card">
+              <div class="stats-icon">
+                <i class="fa-solid fa-bullseye"></i>
+              </div>
+
+              <h3>Quiz Accuracy</h3>
+              <h2 id="accuracy">0%</h2>
+              <p>Your overall quiz performance</p>
+            </div>
+
+            <!-- Correct Answers -->
+            <div class="stats-card">
+              <div class="stats-icon">
+                <i class="fa-solid fa-circle-check"></i>
+              </div>
+
+              <h3>Correct Answers</h3>
+              <h2 id="quizKnown">0</h2>
+              <p>Words you already knew</p>
+            </div>
+
+            <!-- Incorrect Answers -->
+            <div class="stats-card">
+              <div class="stats-icon">
+                <i class="fa-solid fa-circle-xmark"></i>
+              </div>
+
+              <h3>Incorrect Answers</h3>
+              <h2 id="quizUnknown">0</h2>
+              <p>Words to practice more</p>
+            </div>
+
+            <!-- Total Attempts -->
+            <div class="stats-card">
+              <div class="stats-icon">
+                <i class="fa-solid fa-chart-line"></i>
+              </div>
+
+              <h3>Total Attempts</h3>
+              <h2 id="totalAttempts">0</h2>
+              <p>Total questions attempted</p>
+            </div>
+
+            <!-- Current Streak -->
+            <div class="stats-card">
+              <div class="stats-icon">
+                <i class="fa-solid fa-fire"></i>
+              </div>
+
+              <h3>Current Streak</h3>
+              <h2 id="currentStreak">0 Days</h2>
+              <p>Keep learning every day!</p>
+            </div>
+
+            <!-- Best Streak -->
+            <div class="stats-card">
+              <div class="stats-icon">
+                <i class="fa-solid fa-trophy"></i>
+              </div>
+
+              <h3>Best Streak</h3>
+              <h2 id="bestStreak">0 Days</h2>
+              <p>Your personal learning record</p>
+            </div>
+          </div>
+          <button id="resetStatsBtn" class="reset-btn">
+            <i class="fa-solid fa-rotate-left"></i>
+            Reset Quiz Statistics
+          </button>
+        </section>
+      </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="./js/api.js"></script>
+    <script src="./js/storage.js"></script>
+    <script src="./js/app.js"></script>
+
+    <div id="toastContainer" class="toast-container"></div>
+  </body>
+</html>
